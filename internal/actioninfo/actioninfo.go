@@ -1,5 +1,7 @@
 package actioninfo
 
+import "fmt"
+
 type DataParser interface {
         Parse(string) error
 	ActionInfo() (string, error)

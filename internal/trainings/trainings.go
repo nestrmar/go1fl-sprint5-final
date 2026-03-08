@@ -1,13 +1,13 @@
 package trainings
 
 import (
-	"personaldata"
         "errors"
 	"strconv"
 	"strings"
         "fmt"
-        "spentenergy"
 	"time"
+        "github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type Training struct {

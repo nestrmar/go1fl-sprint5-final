@@ -2,12 +2,12 @@ package daysteps
 
 import (
         "fmt"
-	"spentenergy"
 	"time"
-	"personaldata"
         "errors"
 	"strconv"
 	"strings"
+        "github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type DaySteps struct {

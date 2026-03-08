@@ -1,7 +1,7 @@
 package spentenergy
 
 import (
-"errors"
+        "errors"
 	"time"
 )
 
