@@ -1,37 +1,37 @@
 package trainings
 
 import (
-        "errors"
+	"errors"
+	"fmt"
+	"github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 	"strconv"
 	"strings"
-        "fmt"
 	"time"
-        "github.com/Yandex-Practicum/tracker/internal/personaldata"
-	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type Training struct {
-        Steps        int
+	Steps        int
 	TrainingType string
 	Duration     time.Duration
 	personaldata.Personal
 }
 
 func (t *Training) Parse(datastring string) (err error) {
-        parts := strings.Split(datastring, ",")
+	parts := strings.Split(datastring, ",")
 
 	if len(parts) != 3 {
 		return errors.New("invalid data format")
-}
+	}
 
 	steps, err := strconv.Atoi(parts[0])
 	if err != nil {
 		return err
-}
+	}
 
-        if steps <= 0 {
-	        return errors.New("invalid steps: must be positive")
-}
+	if steps <= 0 {
+		return errors.New("invalid steps: must be positive")
+	}
 	t.Steps = steps
 
 	t.TrainingType = parts[1]
@@ -39,18 +39,18 @@ func (t *Training) Parse(datastring string) (err error) {
 	duration, err := time.ParseDuration(parts[2])
 	if err != nil {
 		return err
-}
+	}
 
-        if duration <= 0 {
+	if duration <= 0 {
 		return errors.New("invalid duration: must be positive")
-}
+	}
 	t.Duration = duration
 
 	return nil
 }
 
 func (t Training) ActionInfo() (string, error) {
-distance := spentenergy.Distance(t.Steps, t.Height)
+	distance := spentenergy.Distance(t.Steps, t.Height)
 	meanSpeed := spentenergy.MeanSpeed(t.Steps, t.Height, t.Duration)
 
 	var calories float64
@@ -63,11 +63,11 @@ distance := spentenergy.Distance(t.Steps, t.Height)
 		calories, err = spentenergy.WalkingSpentCalories(t.Steps, t.Weight, t.Height, t.Duration)
 	default:
 		return "", errors.New("неизвестный тип тренировки")
-}
+	}
 
 	if err != nil {
 		return "", err
-}
+	}
 
 	info := fmt.Sprintf(
 		"Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n",
